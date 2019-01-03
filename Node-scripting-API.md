@@ -61,6 +61,17 @@ public class #SCRIPTNAME# : BaseNodeView
 
 The `NodeCustomEditor` allow you to override the default inspector of the nodes and gives you access to the containers of the [Node](https://docs.unity3d.com/ScriptReference/Experimental.UIElements.GraphView.Node.html) class plus some other useful such as `controlsContainer` which is the body of the node and `debugContainer` for debug.
 
+⚠️ If you override the default inspector you'll have to handle yourself the undo/redo of the fields you draw, here is an example how to record a modification of a node field:
+```csharp
+DoubleField d = new DoubleField();
+
+d.OnValueChanged((v) => {
+	owner.RegisterCompleteObjectUndo("Updated floatNode output");
+	// Important: Update the value in the node after registering the undo
+	floatNode.output = (float)v.newValue;
+});
+```
+
 ### Serialization
 
 Each serializable parameters of the node is saved as JSON in the graph asset so if you use structs or custom classes be sure that they are tagged serializable.  
