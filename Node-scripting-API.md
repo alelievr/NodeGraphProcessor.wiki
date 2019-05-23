@@ -1,4 +1,4 @@
-# New node
+## New node
 
 To create a new node, you have an option in the context menu `Create/Node C# Script` which will create an empty node from this template:
 ```csharp
@@ -26,13 +26,13 @@ public class #SCRIPTNAME# : BaseNode
 }
 ```
 
-### Attributes
+## Attributes
 
 `Input` is used to create an input port so we can connect outputs from other nodes, there is two parameters: the name which will be used to display the label beside the port and is it allows multiple input connection.  
 `Output` takes only one parameter: the name of the port.  
 `NodeMenuItem` placed on the node class is used to record the node in the `NodeProvider` class so we can use it to populate a menu to create new nodes ([example here](https://github.com/alelievr/NodeGraphProcessor/blob/master/Assets/Examples/Editor/02_CustomContextMenu/CustomContextMenuGraphView.cs)) 
 
-### Custom view
+## Custom view
 
 To create a new node view use the context menu option `Create/Node View C# Script`, it will generate a class from this template:
 ```csharp
@@ -72,11 +72,35 @@ d.OnValueChanged((v) => {
 });
 ```
 
-### Serialization
+## Serialization
 
 Each serializable parameters of the node is saved as JSON in the graph asset so if you use structs or custom classes be sure that they are tagged serializable.  
 ⚠️ By default fields marked with `Input` or `Output` are not serialized, if you want them to be serialized add `SerializeField` to their attributes.
 
-### Style
+## Style
 
 Currently the only thing you can change about style is the color of the ports (and so their links). You can define in a file named `PortViewTypes.uss` in a Resources folder custom port colors to use per field type ([example here](https://github.com/alelievr/NodeGraphProcessor/blob/master/Assets/Examples/Resources/PortViewTypes.uss))
+
+## Debug
+
+When you create a custom view for your nodes, you can add debug information into the `debugContainer` like so:
+```CSharp
+[NodeCustomEditor(typeof(ParameterNode))]
+public class ParameterNodeView : BaseNodeView
+{
+	ParameterNode	parameterNode;
+	Label           debugLabel;
+
+	public override void Enable()
+	{
+		parameterNode = nodeTarget as ParameterNode;
+
+		debugLabel = new Label("Debug info");
+		debugContainer.Add(debugLabel);
+	}
+}
+``` 
+
+Then it can be displayed by toggling the Debug option in the context menu of the node:
+<img width="530" alt="image" src="https://user-images.githubusercontent.com/6877923/58267795-92967600-7d84-11e9-89ad-268ddc42aebf.png">  
+It is especially useful to debug runtime information after a graph have finished processing or just to use as a developer feature.
