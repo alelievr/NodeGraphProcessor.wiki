@@ -1,7 +1,5 @@
 Here is an example of how to create a new window for the base graph view:
 ```csharp
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
 using GraphProcessor;
@@ -19,20 +17,21 @@ public class DefaultGraphWindow : BaseGraphWindow
 		return graphWindow;
 	}
 
-	protected override void Initialize(BaseGraph graph)
+	protected override void InitializeWindow(BaseGraph graph)
 	{
 		// Set the window title
 		titleContent = new GUIContent("Default Graph");
 
 		// Here you can use the default BaseGraphView or a custom one (see section below)
-		var graphView = new BaseGraphView();
+		var graphView = new BaseGraphView(this);
 
 		rootView.Add(graphView);
 	}
 }
+
 ```
 
-In the `Initialize` function you assign the graph view to the root view of a window, you can then add more things on top of the graph (like a minimap: `graphView.Add(new MiniMapView(graphView));`).
+In the `InitializeWindow` function you assign the graph view to the root view of a window, you can then add more things on top of the graph like a minimap `graphView.Add(new MiniMapView(graphView));` for example.
 
 ### Customize graph view
 
